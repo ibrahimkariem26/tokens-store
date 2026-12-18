@@ -151,13 +151,8 @@ function renderPayRows(){
   const rows = $('#payRows');
   rows.innerHTML = '';
   const items = [];
-  if (SETTINGS.instapay) items.push({ k:'إنستاباي', v: SETTINGS.instapay });
-  if (SETTINGS.wallet) items.push({ k: SETTINGS.walletName ? `محفظة ${SETTINGS.walletName}` : 'محفظة إلكترونية', v: SETTINGS.wallet });
-  if (!items.length){
-    rows.innerHTML = '<div style="font-size:12.5px;color:#93A1B8;padding:8px 0;line-height:1.8">الدفع بيتم تحويل إنستاباي أو محفظة، وتفاصيل التحويل بتظهر هنا. لو محتاج مساعدة كلمنا على واتساب.</div>';
-    return;
-  }
-  if (SETTINGS.whatsapp){
+  const addWa = () => {
+    if (!SETTINGS.whatsapp) return;
     const wa = document.createElement('a');
     wa.href = 'https://wa.me/' + String(SETTINGS.whatsapp).replace(/\D/g,'');
     wa.target = '_blank';
@@ -166,6 +161,13 @@ function renderPayRows(){
     wa.style.marginTop = '12px';
     wa.textContent = 'ابعت الإيصال على واتساب';
     rows.appendChild(wa);
+  };
+  if (SETTINGS.instapay) items.push({ k:'إنستاباي', v: SETTINGS.instapay });
+  if (SETTINGS.wallet) items.push({ k: SETTINGS.walletName ? `محفظة ${SETTINGS.walletName}` : 'محفظة إلكترونية', v: SETTINGS.wallet });
+  if (!items.length){
+    rows.innerHTML = '<div style="font-size:12.5px;color:#93A1B8;padding:8px 0;line-height:1.8">الدفع بيتم تحويل إنستاباي أو محفظة، وتفاصيل التحويل بتظهر هنا. لو محتاج مساعدة كلمنا على واتساب.</div>';
+    addWa();
+    return;
   }
   items.forEach(it => {
     const r = el('div','pay-row');
@@ -184,6 +186,7 @@ function renderPayRows(){
     });
     rows.appendChild(r);
   });
+  addWa();
 }
 
 function resetUpload(){
