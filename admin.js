@@ -239,6 +239,10 @@ function renderActions(o){
     add('رفض الطلب', 'bad', () => rejectOrder(o));
   }
   if (o.status === 'paid'){
+    if (!o.deliveryMethod){
+      const note = el('div', '', '<div style="font-size:11.5px;color:#FCD34D;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:9px 11px;line-height:1.7">سجّل «طريقة التسليم» الأول، وبعدها تقدر تحوّل الطلب لـ«تم التسليم».</div>');
+      box.appendChild(note);
+    }
     add('تم التسليم', '', () => deliverOrder(o));
     add('رجوع لمنتظر الدفع', 'ghost', () => setStatus(o, 'pending', 'تم الرجوع لحالة منتظر الدفع'));
   }
@@ -263,6 +267,12 @@ async function setStatus(o, status, note){
 }
 
 function deliverOrder(o){
+  if (!o.deliveryMethod){
+    toast('لازم تحدد طريقة التسليم الأول');
+    const sel = document.getElementById('dmMethod');
+    if (sel){ sel.focus(); sel.scrollIntoView({ behavior:'smooth', block:'center' }); }
+    return;
+  }
   const body = $('#actions');
   body.innerHTML = `
     <div class="field" style="margin:0">

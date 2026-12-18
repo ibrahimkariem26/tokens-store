@@ -154,7 +154,7 @@ function renderPayRows(){
   if (SETTINGS.instapay) items.push({ k:'إنستاباي', v: SETTINGS.instapay });
   if (SETTINGS.wallet) items.push({ k: SETTINGS.walletName ? `محفظة ${SETTINGS.walletName}` : 'محفظة إلكترونية', v: SETTINGS.wallet });
   if (!items.length){
-    rows.innerHTML = '<div style="font-size:12.5px;color:#93A1B8;padding:8px 0">طرق الدفع هتظهر هنا بعد ما تتضاف من لوحة المتجر.</div>';
+    rows.innerHTML = '<div style="font-size:12.5px;color:#93A1B8;padding:8px 0;line-height:1.8">الدفع بيتم تحويل إنستاباي أو محفظة، وتفاصيل التحويل بتظهر هنا. لو محتاج مساعدة كلمنا على واتساب.</div>';
     return;
   }
   items.forEach(it => {
