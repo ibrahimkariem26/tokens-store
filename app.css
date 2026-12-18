@@ -270,3 +270,15 @@ h1.hero-title span{
   background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#FDE68A;
   border-radius:14px;padding:11px 13px;font-size:12px;line-height:1.7;margin-bottom:14px
 }
+
+/* ---------- token tiers ---------- */
+.tiers{display:flex;gap:8px}
+.tier{
+  flex:1;border:1px solid var(--line);background:var(--bg-soft);border-radius:14px;
+  padding:11px 6px;color:#C7D2E5;cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center;
+  transition:border-color .15s,background .15s
+}
+.tier b{font-size:18px;font-weight:900;color:#EAF0FA}
+.tier span{font-size:10.5px;color:var(--muted)}
+.tier.active{border-color:rgba(167,139,250,.65);background:rgba(167,139,250,.14)}
+.tier.active b{color:#D9CDFF}

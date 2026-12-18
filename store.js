@@ -9,6 +9,7 @@ let CURRENT = null;
 let RECEIPT = '';
 let busy = false;
 let LAST = { code:'', phone:'' };
+let BILLIONS = 2;
 
 const CHECK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
 
@@ -92,12 +93,51 @@ function renderPlans(){
   });
 }
 
+function baseBillions(){ return Number(SETTINGS.baseBillions) || 2; }
+function maxBillions(){ return Number(SETTINGS.maxBillions) || 4; }
+function extraPerBillion(){ return Number(SETTINGS.extraPerBillion) || 10; }
+function priceFor(b){
+  const base = Number(CURRENT.price) || 0;
+  return base + (Number(b) - baseBillions()) * extraPerBillion();
+}
+
+const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+function arNum(n){ return String(n).split('').map(d => AR_DIGITS[Number(d)] ?? d).join(''); }
+
+function renderTiers(){
+  const box = $('#tiers');
+  if (!box) return;
+  box.innerHTML = '';
+  for (let b = baseBillions(); b <= maxBillions(); b++){
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tier' + (b === BILLIONS ? ' active' : '');
+    btn.dataset.b = String(b);
+    btn.innerHTML = `<b>${arNum(b)}</b><span>مليار</span>`;
+    btn.addEventListener('click', () => {
+      BILLIONS = b;
+      box.querySelectorAll('.tier').forEach(x => x.classList.toggle('active', Number(x.dataset.b) === b));
+      updatePrice();
+    });
+    box.appendChild(btn);
+  }
+  const hint = $('#tierHint');
+  if (hint) hint.textContent = `كل مليار زيادة بـ${fmtEGP(extraPerBillion())} جنيه. الحد الأقصى ${fmtEGP(maxBillions())} مليار.`;
+}
+
+function updatePrice(){
+  const total = `${fmtEGP(priceFor(BILLIONS))} ${SETTINGS.currency || 'ج.م'}`;
+  const sp = $('#sumPrice'); if (sp) sp.textContent = total;
+  const pa = $('#payAmount'); if (pa) pa.textContent = total;
+}
+
 function openOrder(plan){
   CURRENT = plan; RECEIPT = '';
   $('#sumName').textContent = plan.name;
   $('#sumDur').textContent = plan.subtitle || plan.duration || '';
-  $('#sumPrice').textContent = `${fmtEGP(plan.price)} ${SETTINGS.currency || 'ج.م'}`;
-  $('#payAmount').textContent = `${fmtEGP(plan.price)} ${SETTINGS.currency || 'ج.م'}`;
+  BILLIONS = baseBillions();
+  renderTiers();
+  updatePrice();
   renderPayRows();
   resetUpload();
   $('#orderForm').reset();
@@ -241,7 +281,8 @@ async function submitOrder(e){
     planId: CURRENT.id,
     planName: CURRENT.name,
     planDuration: CURRENT.subtitle || CURRENT.duration || '',
-    amount: Number(CURRENT.price) || 0,
+    billions: BILLIONS,
+    amount: priceFor(BILLIONS),
     currency: SETTINGS.currency || 'ج.م',
     name, phone, email, note,
     status: 'pending',
