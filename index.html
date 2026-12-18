@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080B13">
+<title>توكنز | اشتراكات ميوز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237C5CFF'/%3E%3Cstop offset='1' stop-color='%2322D3EE'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7l2.6 6.4L25 16l-6.4 2.6L16 25l-2.6-6.4L7 16l6.4-2.6z' fill='%230A0E18'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.7 6.8 6.8 2.7-6.8 2.7L12 21.5l-2.7-6.8L2.5 12l6.8-2.7z" fill="#0A0E18"/></svg>
+      </div>
+      <div class="brand-txt">
+        <div class="brand-name" id="brandName">توكنز</div>
+        <div class="brand-sub" id="brandSub">اشتراكات ميوز · تسليم سريع</div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="btnHome" title="الرئيسية" aria-label="الرئيسية">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ الرئيسية ============ -->
+  <section id="view-home">
+    <div class="hero">
+      <span class="pill"><span class="dot"></span> متاح دلوقتي · تسليم بعد تأكيد الدفع</span>
+      <h1 class="hero-title">اشتراكك في <span>ميوز</span> جاهز في دقايق</h1>
+      <p class="hero-sub">اختار الخطة اللي تناسبك، حوّل على إنستاباي أو محفظة، وابعت صورة الإيصال مع إيميلك. بنراجع ونفعّل ونبعتلك التأكيد على نفس الرقم.</p>
+      <div class="trust">
+        <span>🔒 دفع يدوي وتأكيد من صاحب المتجر</span>
+        <span>⚡ تسليم على إيميلك</span>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2 class="sec-title">الخطط المتاحة</h2>
+      <span class="sec-note" id="plansNote">أسعار بالجنيه المصري</span>
+    </div>
+    <div class="plans" id="plansList"><div class="empty">جاري التحميل…</div></div>
+
+    <div class="card instinct" style="margin-top:16px;border-color:rgba(52,211,153,.35);background:linear-gradient(180deg,rgba(52,211,153,.08),rgba(19,27,44,1))">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:44px;height:44px;border-radius:14px;background:rgba(52,211,153,.14);display:grid;place-items:center;flex:0 0 auto">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#6EE7B7"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20z"/></svg>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:900;font-size:15px">تفعيل انستكت</div>
+          <div style="font-size:12px;color:#93A1B8;line-height:1.7;margin-top:2px" id="instinctNote">كلمنا على واتساب وهنساعدك تفعّل انستكت على جهازك.</div>
+        </div>
+      </div>
+      <a class="btn soft" id="btnInstinct" href="#" target="_blank" rel="noopener" style="margin-top:12px;background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.35);color:#A7F3D0">تفعيل انستكت</a>
+    </div>
+
+    <div class="sec-head"><h2 class="sec-title">إزاي بيشتغل؟</h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">١</div><div><h3>اختار الخطة</h3><p>اضغط على الخطة المناسبة وهتلاقي تفاصيلها وطريقة الدفع.</p></div></div>
+      <div class="step"><div class="num">٢</div><div><h3>حوّل المبلغ</h3><p>إنستاباي أو محفظة إلكترونية، وبعد التحويل خد صورة الإيصال.</p></div></div>
+      <div class="step"><div class="num">٣</div><div><h3>ابعت الطلب</h3><p>اسمك ورقمك وإيميل حسابك على ميوز وصورة الإيصال، وهنراجع ونفعّل.</p></div></div>
+    </div>
+
+    <div class="sec-head"><h2 class="sec-title">عندك طلب؟</h2></div>
+    <div class="card">
+      <div style="font-size:12.5px;color:#93A1B8;line-height:1.8;margin-bottom:12px">تابع حالة طلبك بكود الطلب ورقم الموبايل اللي طلبت بيه.</div>
+      <button class="btn soft" id="btnTrack" type="button">تتبع طلبك</button>
+    </div>
+
+    <div class="foot">
+      <div id="footNote">الاشتراكات بتتفعل على حساب ميوز الخاص بك.</div>
+      <div style="margin-top:6px"><a href="admin.html">لوحة الطلبات</a></div>
+    </div>
+  </section>
+
+  <!-- ============ صفحة الطلب ============ -->
+  <section id="view-order" class="hidden">
+    <div class="sec-head" style="margin-top:18px">
+      <h2 class="sec-title">إتمام الطلب</h2>
+      <span class="sec-note" id="orderStepNote">الخطوة الأخيرة</span>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="sum">
+        <div class="l">
+          <div class="n" id="sumName">—</div>
+          <div class="d" id="sumDur">—</div>
+        </div>
+        <div class="p" id="sumPrice">—</div>
+      </div>
+    </div>
+
+    <form id="orderForm" novalidate>
+      <div class="card" style="margin-bottom:14px">
+        <div class="field" id="f-name">
+          <label for="inName">اسمك <span class="req">*</span></label>
+          <input id="inName" name="name" type="text" placeholder="الاسم بالكامل" autocomplete="name" enterkeyhint="next">
+          <div class="err">اكتب اسمك (٣ حروف على الأقل)</div>
+        </div>
+        <div class="field" id="f-phone">
+          <label for="inPhone">رقم الموبايل (واتساب) <span class="req">*</span></label>
+          <input id="inPhone" name="phone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel" enterkeyhint="next">
+          <div class="hint">عليه هنبعتلك التأكيد والتفعيل.</div>
+          <div class="err">رقم مصري صحيح من ١١ رقم يبدأ بـ 01</div>
+        </div>
+        <div class="field" id="f-email">
+          <label for="inEmail">إيميل حساب ميوز <span class="req">*</span></label>
+          <input id="inEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" inputmode="email" dir="ltr" enterkeyhint="next">
+          <div class="hint">الإيميل اللي عايز الاشتراك يتفعل عليه.</div>
+          <div class="err">اكتب إيميل صحيح</div>
+        </div>
+        <div class="field" id="f-note" style="margin-bottom:0">
+          <label for="inNote">ملاحظات (اختياري)</label>
+          <textarea id="inNote" name="note" placeholder="أي حاجة تحب تقولها عن الطلب"></textarea>
+        </div>
+      </div>
+
+      <div class="card pay-box" style="margin-bottom:14px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:4px">حوّل <span id="payAmount">—</span> على</div>
+        <div id="payRows"></div>
+        <div style="font-size:11.5px;color:#8FA0BC;margin-top:10px;line-height:1.7" id="payNote">بعد التحويل خد صورة الإيصال وارفعها تحت.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div style="font-size:13.5px;font-weight:800;margin-bottom:10px">صورة إيصال التحويل <span style="color:#F87171">*</span></div>
+        <div class="upload" id="uploadBox" role="button" tabindex="0">
+          <div class="up-ic">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D9CDFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+          </div>
+          <div class="up-t" id="upTitle">ارفع صورة الإيصال</div>
+          <div class="up-s" id="upSub">من الكاميرا أو من المعرض</div>
+        </div>
+        <div class="err" id="receiptErr" style="margin-top:8px">لازم ترفع صورة الإيصال</div>
+      </div>
+
+      <button class="btn" type="submit" id="btnSubmit">إرسال الطلب</button>
+      <button class="btn ghost" type="button" id="btnBack" style="margin-top:10px">رجوع</button>
+      <div style="text-align:center;font-size:11px;color:#5C6B85;margin-top:14px;line-height:1.8">
+        بياناتك بتستخدم لتنفيذ الطلب فقط ومش بتتشارك مع حد.
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ تم الإرسال ============ -->
+  <section id="view-done" class="hidden">
+    <div class="success">
+      <div class="ok">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h2 style="margin:0 0 6px;font-size:21px;font-weight:900">طلبك وصل</h2>
+      <p style="color:#93A1B8;font-size:13.5px;line-height:1.8;margin:0 0 14px">
+        رقم طلبك
+      </p>
+      <div class="code" id="doneCode">—</div>
+      <p style="color:#93A1B8;font-size:13px;line-height:1.9;margin:16px 0 20px">
+        هنراجع صورة الإيصال وأكد الدفع، وبعدها بنفعّل الاشتراك على إيميلك ونبعتلك على واتساب.
+        وقت المراجعة عادةً أقل من ساعة في مواعيد العمل.
+      </p>
+      <a class="btn" id="btnWhats" href="#" target="_blank" rel="noopener" style="display:none">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7.9-.3.2-.5.1a6.5 6.5 0 01-1.9-1.2 7.2 7.2 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3.2-.4a.4.4 0 000-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 00-.7.3 2.9 2.9 0 00-.9 2.2 5.1 5.1 0 001.1 2.7 11 11 0 004.2 3.7 9.5 9.5 0 001.4.5 3.4 3.4 0 001.6.1 2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+        ابعتلنا على واتساب للتأكيد
+      </a>
+      <button class="btn soft" id="btnTrackNow" style="margin-top:10px">تتبع حالة الطلب</button>
+      <button class="btn ghost" id="btnNewOrder" style="margin-top:10px">طلب تاني</button>
+    </div>
+  </section>
+
+  <!-- ============ تتبع الطلب ============ -->
+  <section id="view-track" class="hidden">
+    <div class="sec-head" style="margin-top:18px">
+      <h2 class="sec-title">تتبع طلبك</h2>
+      <span class="sec-note">بكود الطلب والموبايل</span>
+    </div>
+    <form id="trackForm" class="card" style="margin-bottom:14px">
+      <div class="field">
+        <label for="tkCode">كود الطلب</label>
+        <input id="tkCode" type="text" dir="ltr" placeholder="MS-XXXXXX" autocapitalize="characters" autocomplete="off">
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label for="tkPhone">رقم الموبايل</label>
+        <input id="tkPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" autocomplete="tel">
+      </div>
+      <div class="err" id="trackErr" style="margin-top:10px"></div>
+      <button class="btn" type="submit" id="btnTrackSubmit" style="margin-top:14px">اعرض حالة الطلب</button>
+    </form>
+    <div id="trackResult"></div>
+    <button class="btn ghost" id="btnTrackBack" type="button" style="margin-top:10px">رجوع</button>
+  </section>
+
+</main>
+
+<input type="file" id="receiptInput" accept="image/*" capture="environment" class="hidden">
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script type="module" src="store.js"></script>
+</body>
+</html>
