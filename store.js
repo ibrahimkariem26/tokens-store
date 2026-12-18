@@ -93,9 +93,10 @@ function renderPlans(){
   });
 }
 
-function baseBillions(){ return Number(SETTINGS.baseBillions) || 2; }
-function maxBillions(){ return Number(SETTINGS.maxBillions) || 4; }
-function extraPerBillion(){ return Number(SETTINGS.extraPerBillion) || 10; }
+const BASE_BILLIONS = 2, MAX_BILLIONS = 4, EXTRA_PER_BILLION = 10;
+function baseBillions(){ return Number(SETTINGS.baseBillions) || BASE_BILLIONS; }
+function maxBillions(){ return Math.min(Number(SETTINGS.maxBillions) || MAX_BILLIONS, MAX_BILLIONS); }
+function extraPerBillion(){ return Number(SETTINGS.extraPerBillion) || EXTRA_PER_BILLION; }
 function priceFor(b){
   const base = Number(CURRENT.price) || 0;
   return base + (Number(b) - baseBillions()) * extraPerBillion();
@@ -115,7 +116,7 @@ function renderTiers(){
     btn.dataset.b = String(b);
     btn.innerHTML = `<b>${arNum(b)}</b><span>مليار</span>`;
     btn.addEventListener('click', () => {
-      BILLIONS = b;
+      BILLIONS = Math.min(b, MAX_BILLIONS);
       box.querySelectorAll('.tier').forEach(x => x.classList.toggle('active', Number(x.dataset.b) === b));
       updatePrice();
     });
@@ -280,7 +281,7 @@ async function submitOrder(e){
     code: makeCode(),
     planId: CURRENT.id,
     planName: CURRENT.name,
-    planDuration: CURRENT.subtitle || CURRENT.duration || '',
+    planDuration: `${arNum(BILLIONS)} مليار توكن`,
     billions: BILLIONS,
     amount: priceFor(BILLIONS),
     currency: SETTINGS.currency || 'ج.م',
@@ -320,9 +321,9 @@ boot();
 
 /* ---------------- تتبع الطلب ---------------- */
 const TRACK_TEXT = {
-  pending:   { t:'طلبك وصل', d:'مستنيين تأكيد الدفع. لو حوّلت بالفعل، التأكيد بياخد شوية وقت.', cls:'pending' },
-  paid:      { t:'تم تأكيد الدفع', d:'جاري تفعيل الاشتراك على إيميلك، وهنبعتلك أول ما يخلص.', cls:'paid' },
-  delivered: { t:'تم تسليم الاشتراك', d:'الاشتراك اتفعّل على إيميلك. أي مشكلة كلمنا على واتساب.', cls:'delivered' },
+  pending:   { t:'طلبك وصل', d:'طلبك تحت التجهيز. هنراجع الإيصال ونتواصل معاك على واتساب.', cls:'pending' },
+  paid:      { t:'تم تأكيد الدفع', d:'الطلب تحت التجهيز، وهنكلمك على واتساب لتأكيد تفاصيل التسليم.', cls:'paid' },
+  delivered: { t:'تم التسليم', d:'تم تسليم طلبك. أي مشكلة كلمنا على واتساب.', cls:'delivered' },
   rejected:  { t:'الطلب محتاج مراجعة', d:'في حاجة في الطلب محتاجة توضيح. كلمنا على واتساب برقم الطلب.', cls:'rejected' }
 };
 

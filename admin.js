@@ -159,12 +159,27 @@ async function openOrder(o){
     <div class="kv"><span class="k">الموبايل</span><span class="v"><a href="tel:${esc(o.phone)}" style="color:#67E8F9">${esc(o.phone)}</a></span></div>
     <div class="kv"><span class="k">إيميل العميل</span><span class="v">${esc(o.email)}</span></div>
     ${o.note ? `<div class="kv"><span class="k">ملاحظات</span><span class="v rtl">${esc(o.note)}</span></div>` : ''}
+    ${o.deliveryMethod ? `<div class="kv"><span class="k">طريقة التسليم</span><span class="v rtl">${o.deliveryMethod === 'ready' ? 'حساب جاهز' : 'على إيميل العميل'}</span></div>` : ''}
+    ${o.deliveryNote ? `<div class="kv"><span class="k">تفاصيل التسليم</span><span class="v rtl">${esc(o.deliveryNote)}</span></div>` : ''}
     ${o.deliveredEmail ? `<div class="kv"><span class="k">الإيميل المسلَّم</span><span class="v">${esc(o.deliveredEmail)}</span></div>` : ''}
     ${o.rejectReason ? `<div class="kv"><span class="k">سبب الرفض</span><span class="v rtl">${esc(o.rejectReason)}</span></div>` : ''}
     <div class="kv"><span class="k">وقت الطلب</span><span class="v rtl">${fmtDate(o.createdAt)}</span></div>
 
     <div style="margin-top:14px;font-size:13px;font-weight:800">إيصال التحويل</div>
     <div id="receiptBox"><div class="empty" style="padding:18px"><span class="spinner"></span></div></div>
+
+    <div style="margin-top:16px;font-size:13px;font-weight:800">طريقة التسليم</div>
+    <div class="field" style="margin-top:8px;margin-bottom:8px">
+      <select id="dmMethod">
+        <option value="">— لسه متحددتش —</option>
+        <option value="email">على إيميل العميل</option>
+        <option value="ready">حساب جاهز</option>
+      </select>
+    </div>
+    <div class="field" style="margin-bottom:8px">
+      <input id="dmNote" type="text" placeholder="تفاصيل التسليم (إيميل التسليم أو بيانات الحساب)">
+    </div>
+    <button class="btn soft sm" id="dmSave" type="button" style="width:auto">حفظ طريقة التسليم</button>
 
     <div style="margin-top:16px;font-size:13px;font-weight:800">الإجراءات</div>
     <div id="actions" style="display:flex;flex-direction:column;gap:8px;margin-top:8px"></div>
@@ -177,6 +192,23 @@ async function openOrder(o){
   `);
 
   renderActions(o);
+
+  const dmSel = $('#dmMethod'), dmNote = $('#dmNote');
+  if (dmSel){ dmSel.value = o.deliveryMethod || ''; dmNote.value = o.deliveryNote || ''; }
+  const dmSave = $('#dmSave');
+  if (dmSave){
+    dmSave.addEventListener('click', async () => {
+      const method = dmSel.value;
+      const note = dmNote.value.trim();
+      const history = [...(o.history||[]), { status:o.status, at:new Date().toISOString(), note:`طريقة التسليم: ${method === 'ready' ? 'حساب جاهز' : method === 'email' ? 'إيميل العميل' : 'غير محددة'}${note ? ' — ' + note : ''}` }];
+      try{
+        await DB.updateOrder(o.code, { deliveryMethod: method, deliveryNote: note, history });
+        o.deliveryMethod = method; o.deliveryNote = note; o.history = history;
+        toast('تم حفظ طريقة التسليم');
+        openOrder(o);
+      }catch(e){ console.error(e); toast('تعذر الحفظ'); }
+    });
+  }
 
   const box = $('#receiptBox');
   try{
